@@ -1,0 +1,82 @@
+flowchart TD
+    USER(["👤 User\nasks a question"]):::user
+
+    subgraph UI["🌐  Browser UI  (ui/index.html)"]
+        CHAT["Chat Panel\nPOST /api/rag/query"]
+        RET_PANEL["Retrieval Panel\nshows chunks the model saw"]
+        MEM_PANEL["Memory Inspector\npolls /api/memory/context"]
+    end
+
+    subgraph API["⚡  FastAPI  (api/routes/rag.py)"]
+        EP["query_endpoint()\nvalidates request\ncalls run_rag_turn()"]
+    end
+
+    subgraph PIPELINE["🔄  RAG Pipeline  (rag/pipeline.py  ::  run_rag_turn)"]
+        T1["① TRACE\nwrite user_msg\nto trace_memory"]
+        PA["② PATH A — Known-Scope\nmemory/manager.py\nSQL: policies + preferences\n(exact match, every turn)"]
+        PB["③ PATH B — Semantic Discovery\nrag/retriever.py\nhybrid_retrieve()"]
+        ASSEMBLE["④ ASSEMBLE PROMPT\nmemory/assembler.py\npolicies → prefs → facts → episodes\n(token budget 6 000)"]
+        MSGS["⑤ BUILD MESSAGES\n[system prompt]\n+ last 6 conv turns\n+ current query"]
+        LLM["⑥ LLM CALL\nOpenAI gpt-4o\ntemp=0.2"]
+        T2["⑦ TRACE\nwrite model_msg\ntokens + latency"]
+        PROMO["⑧ BACKGROUND EXTRACTION\ndetect preference signals\npromotion gate\nwrites to preference_memory"]
+    end
+
+    subgraph RETRIEVER["🔍  Hybrid Retriever  (rag/retriever.py)"]
+        EMBED["embed(query)\nOpenAI text-embedding-3-small\n→ 1536-dim vector"]
+        SCOPE["scope filter\nWHERE tenant_id=?\nAND user_id=?"]
+        BM25["BM25Okapi\nlexical score\nweight 0.6"]
+        COS["cosine similarity\nvector score\nweight 0.4"]
+        FUSE["fused score\n0.4·vec + 0.6·lex\ndrop < 0.4"]
+        TOP_K["top-k facts\ntagged high / standard / low"]
+    end
+
+    subgraph DB["🗄️  SQLite  (db/schema.sql)"]
+        POL[("policy_memory\ntenant rules")]
+        PREF[("preference_memory\nuser preferences")]
+        FACT[("fact_memory\nembedded chunks")]
+        EPI[("episodic_memory\ntask summaries")]
+        TRACE[("trace_memory\nappend-only log")]
+    end
+
+    subgraph INGEST["📥  Ingest Pipeline  (rag/ingest.py)"]
+        LOAD["load_file()\nTextLoader / PyPDFLoader"]
+        SPLIT["RecursiveCharacterTextSplitter\nchunk_size=512  overlap=64"]
+        EMB_B["embed_batch()\nbatch embeddings"]
+        DEDUP["SHA-256 dedup\ncontent_hash check"]
+        STORE["INSERT INTO fact_memory"]
+    end
+
+    %% ── Ingest flow ───────────────────────────
+    LOAD --> SPLIT --> EMB_B --> DEDUP --> STORE --> FACT
+
+    %% ── Query flow ────────────────────────────
+    USER -->|"types question"| CHAT
+    CHAT -->|"POST /api/rag/query"| EP
+    EP --> T1 --> PA & PB
+    PA -->|"exact SQL"| POL & PREF
+    PB --> EMBED --> SCOPE --> FACT
+    SCOPE --> BM25 & COS --> FUSE --> TOP_K
+    TOP_K --> ASSEMBLE
+    POL & PREF --> ASSEMBLE
+    EPI -->|"hybrid_retrieve_episodes"| ASSEMBLE
+    ASSEMBLE --> MSGS --> LLM
+    LLM --> T2 --> PROMO
+    T2 -->|"answer + sources\nlatency_ms + tokens"| EP
+    EP -->|"QueryResponse"| CHAT
+    CHAT --> RET_PANEL
+    T1 & T2 --> TRACE
+    PROMO -->|"if confidence ≥ 0.5"| PREF
+    MEM_PANEL -->|"GET /api/memory/context"| POL & PREF
+
+    %% ── Styles ────────────────────────────────
+    classDef user     fill:#6366f1,color:#fff,stroke:#4338ca,font-weight:bold
+    classDef db       fill:#1e293b,color:#94a3b8,stroke:#334155
+    classDef pipeline fill:#0f172a,color:#e2e8f0,stroke:#334155
+    classDef step     fill:#1e3a5f,color:#bfdbfe,stroke:#3b82f6
+    classDef ingest   fill:#14532d,color:#bbf7d0,stroke:#16a34a
+
+    class USER user
+    class POL,PREF,FACT,EPI,TRACE db
+    class T1,PA,PB,ASSEMBLE,MSGS,LLM,T2,PROMO step
+    class LOAD,SPLIT,EMB_B,DEDUP,STORE ingest
