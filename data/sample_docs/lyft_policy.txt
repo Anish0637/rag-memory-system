@@ -1,0 +1,51 @@
+Lyft Driver Support & Safety Policies
+======================================
+
+SECTION 1: EARNINGS & BONUSES
+-------------------------------
+Drivers earn a base fare plus per-mile and per-minute rates that vary by region and ride type.
+
+Lyft Pink and Lyft Lux rides pay a premium multiplier of 1.5× the standard rate.
+During peak hours (Friday 5PM–9PM, Saturday 8PM–2AM), drivers may see surge pricing up to 3.0×.
+Weekly streak bonuses are awarded for completing 50, 75, and 100+ rides in a 7-day period.
+Drivers must maintain a rating of 4.70 or above to remain eligible for premium ride types.
+
+SECTION 2: ACCOUNT & COMPLIANCE
+---------------------------------
+All drivers must pass a background check renewed annually.
+Vehicle inspection is required every 6 months via an approved Lyft-partnered inspection center.
+Drivers found to have invalid insurance will be immediately deactivated pending resolution.
+Income from driving is classified as self-employment income; drivers are responsible for their own taxes and should track mileage for deductions.
+
+SECTION 3: SUPPORT PROCEDURES
+-------------------------------
+If a driver reports a passenger misconduct incident, the following steps apply:
+  1. File an incident report within 24 hours via the Lyft driver app.
+  2. Lyft Safety team reviews within 48 hours.
+  3. Refunds or fare adjustments are processed within 3–5 business days.
+
+For lost items left by passengers:
+  1. Mark the item found in the Lyft app.
+  2. A Lyft support agent will coordinate return logistics.
+  3. Drivers are entitled to a $15 convenience fee for item recovery trips.
+
+SECTION 4: INSURANCE COVERAGE
+-------------------------------
+Lyft provides three periods of insurance coverage:
+  Period 1 (app on, no ride accepted): $50,000 bodily injury per person, $100,000 per accident, $25,000 property damage.
+  Period 2 (ride accepted, en route): $1,000,000 third-party liability, uninsured motorist coverage.
+  Period 3 (passenger in vehicle): same as Period 2 plus contingent comprehensive/collision.
+
+SECTION 5: VEHICLE REQUIREMENTS
+---------------------------------
+Accepted vehicle years: 2009 or newer (2012+ for XL).
+Minimum 4 doors required for all vehicle types.
+Vehicle must not be a salvage title or rebuilt title.
+Tinted windows must comply with local laws.
+
+SECTION 6: DRIVER RATINGS
+---------------------------
+Ratings below 4.60 trigger a coaching notification.
+Ratings below 4.40 result in temporary deactivation.
+Drivers can appeal deactivation by submitting a ride-by-ride review request.
+Passengers cannot rate a driver lower than 3 stars without selecting a reason.

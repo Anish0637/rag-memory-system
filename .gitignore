@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/rag_memory.db
+data/*.db
+.env
+*.egg-info/
+dist/
+build/
+.DS_Store

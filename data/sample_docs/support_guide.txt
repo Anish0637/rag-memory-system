@@ -1,0 +1,59 @@
+Lyft Driver Support Agent — Quick Reference Guide
+==================================================
+
+This guide is for internal support agents assisting Lyft drivers.
+
+TOPIC: FARE DISPUTES
+----------------------
+When a driver disputes a fare:
+  - Ask for the trip ID from the driver.
+  - Look up the fare breakdown in the admin portal: Base + Per-Mile + Per-Minute + Booking Fee.
+  - Surge pricing applies when the Lyft app showed a multiplier before the ride was accepted.
+  - If the system shows a correct calculation but the driver disagrees, escalate to Tier-2 with trip ID.
+  - Maximum manual fare adjustment: $25. Anything higher requires manager approval.
+
+TOPIC: DEACTIVATION APPEALS
+-----------------------------
+Drivers have 30 days from deactivation date to appeal.
+  - Standard appeal form: collect reason code, trip IDs, and any supporting evidence.
+  - Fraudulent ride patterns automatically trigger permanent deactivation; these require VP-level review.
+  - Rating-based deactivations can be reversed if the last 50 trips show an average ≥ 4.60.
+
+TOPIC: PAYMENT DELAYS
+-----------------------
+Express Pay (instant): available for drivers with debit cards; 50¢ fee per transfer.
+Weekly deposits: processed every Monday for the prior week's earnings.
+If a driver reports a missing payment:
+  1. Confirm the deposit method and bank routing number on file.
+  2. Check for pending holds (new drivers have a 5-business-day clearing period).
+  3. If no hold, create a payment trace ticket; resolution within 7 business days.
+
+TOPIC: BACKGROUND CHECK FAILURES
+----------------------------------
+Common reasons for failure: DUI within 7 years, violent felony, theft conviction.
+Drivers may dispute inaccurate background check results via Checkr (Lyft's screening vendor).
+Provide the driver with Checkr's dispute URL: https://www.checkr.com/candidates
+Support agents should NOT share the specific reason for failure — direct to Checkr only.
+
+TOPIC: VEHICLE ISSUES
+-----------------------
+If a driver's vehicle is damaged during a Lyft ride by a passenger:
+  - File a damage report through the app within 24 hours.
+  - Lyft will charge the passenger up to $250 for documented damages.
+  - Provide the driver with a deactivation exemption code (valid 72 hours) while the claim is processed.
+
+TOPIC: CRITICAL SAFETY INCIDENTS
+-----------------------------------
+For any safety incident (assault, accident, weapons):
+  - Immediate escalation to the Trust & Safety team: safety@lyft-internal.com
+  - Do NOT discuss incident details over chat or phone.
+  - Driver is placed in "safety hold" status — not counted as deactivation.
+  - Follow the Critical Incident Response Playbook (v3.2, internal wiki).
+
+TOPIC: BONUS & INCENTIVE DISPUTES
+------------------------------------
+Streak bonuses post within 48 hours of the streak week ending (Monday midnight PT).
+If a driver completed 50 rides but bonus didn't post:
+  1. Verify all rides were within bonus hours and eligible ride types (exclude shared rides).
+  2. Check if any rides were cancelled or had chargebacks — those are excluded from counts.
+  3. If eligible rides add up to 50+, manually trigger the bonus payout with justification code BONUS_MANUAL.
